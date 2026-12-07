@@ -7,6 +7,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [0.5.2] - 2026-11-30
 
 ### Maintenance
+- Cleared the critical `cross-spawn` advisory (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f)
+  with a lockfile-only `npm audit fix` (`cross-spawn` 7.0.6 → 7.1.2, transitive via `vitest`). `npm audit
+  --omit=dev --audit-level=moderate` and `npm audit --audit-level=high` both report 0 vulnerabilities.
+  `npm outdated` reported nothing else within range to bump; no open Dependabot PRs.
 - Cleared the moderate `hono` advisories (GHSA-4m76-xfj5-7975, GHSA-h7mg-cq63-vhpq, GHSA-3gg2-335m-rxc6,
   GHSA-46wx-v44x-9hh2, GHSA-4h7h-rv7c-7m2v) and the moderate `@hono/node-server` advisories
   (GHSA-qv5m-9pm6-hqp3, GHSA-jpvv-r467-5p4w) with a lockfile-only `npm audit fix`
